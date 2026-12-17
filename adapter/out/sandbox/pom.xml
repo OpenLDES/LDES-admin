@@ -155,6 +155,15 @@
           <groupId>com.github.gwenn</groupId>
           <artifactId>sqlite-dialect</artifactId>
         </exclusion>
+        <!-- Live sources force in-memory state; Hibernate 5 conflicts with Boot's Hibernate 7. -->
+        <exclusion>
+          <groupId>org.hibernate</groupId>
+          <artifactId>hibernate-core</artifactId>
+        </exclusion>
+        <exclusion>
+          <groupId>org.hibernate</groupId>
+          <artifactId>hibernate-entitymanager</artifactId>
+        </exclusion>
       </exclusions>
     </dependency>
     <dependency>
@@ -165,6 +174,14 @@
         <exclusion>
           <groupId>com.github.gwenn</groupId>
           <artifactId>sqlite-dialect</artifactId>
+        </exclusion>
+        <exclusion>
+          <groupId>org.hibernate</groupId>
+          <artifactId>hibernate-core</artifactId>
+        </exclusion>
+        <exclusion>
+          <groupId>org.hibernate</groupId>
+          <artifactId>hibernate-entitymanager</artifactId>
         </exclusion>
       </exclusions>
     </dependency>
