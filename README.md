@@ -280,6 +280,12 @@ The container runs as a user without privileges: `--group-add` gives it access t
 group that owns `/var/run/docker.sock`; `0` on Docker Desktop). On Docker Desktop, also set
 `TESTCONTAINERS_HOST_OVERRIDE=host.docker.internal`, so LDES-admin reaches the containers it starts.
 
+You can also create the Docker image locally:
+```shell
+./mvnw clean install
+docker build -f .github/Dockerfile -t openldes/ldes-admin:local bootstrap/target
+```
+
 ## Continuous integration and releases
 
 The GitHub workflows in `.github/workflows` follow the release flow of the
