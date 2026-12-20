@@ -144,7 +144,9 @@ owned worker JVM using the actual HttpIn, HttpInPoller, AMQP, Kafka, LdesClient 
 LdesClientConnector auto-configurator. Kafka's upstream shutdown only pauses its listener, and
 the LDES client retains its executor; killing the owned worker makes Stop reliable without
 reflection into upstream private state. Workers run from development classpaths and packaged
-Boot jars. Only the latest result and a received count are retained.
+Boot jars. The client is forced to use in-memory state: its legacy Hibernate 5 dependencies are
+excluded because they conflict with the administration application's Hibernate 7. Only the latest
+result and a received count are retained.
 
 EDC token and transfer callbacks go to
 `POST /api/v1/sandbox/live/{session}/connector/{token|transfer}` as raw JSON and are forwarded to

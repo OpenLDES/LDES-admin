@@ -1,0 +1,37 @@
+services:
+  ldes-admin:
+    image: openldes/ldes-admin:local
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/ldes_admin
+      SPRING_DATASOURCE_USERNAME: ldes_admin
+      SPRING_DATASOURCE_PASSWORD: ldes_admin
+      # On Docker Desktop: how LDES-admin reaches the containers it starts
+      TESTCONTAINERS_HOST_OVERRIDE: host.docker.internal
+    volumes:
+      # Lets LDES-admin start local LDES servers and LDIOs
+      - /var/run/docker.sock:/var/run/docker.sock
+    group_add:
+      # The group that owns the Docker socket (0 on Docker Desktop)
+      - "0"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ldes_admin
+      POSTGRES_USER: ldes_admin
+      POSTGRES_PASSWORD: ldes_admin
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ldes_admin -d ldes_admin"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+volumes:
+  postgres-data:
