@@ -72,17 +72,23 @@ const links = computed<Link[]>(() => {
   })
 })
 
+/** Only the latest request may show its fragment: answers can arrive out of order */
+let latestRequest = 0
+
 async function load(url: string | undefined, label: string, push = true) {
   if (!view.value) return
+  const request = ++latestRequest
   loading.value = true
   error.value = undefined
   try {
-    fragment.value = await api.getFragment(props.serverId, props.collection, view.value, url)
+    const result = await api.getFragment(props.serverId, props.collection, view.value, url)
+    if (request !== latestRequest) return
+    fragment.value = result
     trail.value = push ? [...trail.value, { url, label }] : trail.value
   } catch (e) {
-    error.value = errorMessage(e)
+    if (request === latestRequest) error.value = errorMessage(e)
   } finally {
-    loading.value = false
+    if (request === latestRequest) loading.value = false
   }
 }
 

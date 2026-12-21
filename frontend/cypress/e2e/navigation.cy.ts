@@ -46,7 +46,10 @@ describe('navigation', () => {
 
     cy.contains('[data-cy=view-card]', 'by-time').find('[data-cy=browse-view-button]').click()
     cy.get('[data-cy=fragment-browser]').should('contain', 'View root')
-    cy.get('[data-cy=relation]').should('have.length', 3).first().click()
+    // The fragment browser re-renders its relations once loaded: query them afresh before
+    // clicking, so the click never lands on a detached element.
+    cy.get('[data-cy=relation]').should('have.length', 3)
+    cy.get('[data-cy=relation]').first().click()
     cy.get('[data-cy=fragment-browser]').should('contain', '5 members')
     cy.contains('[data-cy=fragment-browser] .p-accordionheader', 'perceel').click()
     cy.get('[data-cy=fragment-browser] .cm-content').should('contain', 'perceel:Perceel')
