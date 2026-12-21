@@ -1,6 +1,6 @@
 services:
   ldes-admin:
-    image: openldes/ldes-admin:local
+    image: openldes/ldes-admin:latest
     ports:
       - "8080:8080"
     environment:
