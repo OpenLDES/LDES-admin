@@ -62,7 +62,7 @@ importers:
         specifier: ^4.1.0
         version: 4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.44(typescript@6.0.3))
       primeicons:
-        specifier: ^7.0.0
+        specifier: 7.0.0
         version: 7.0.0
       primevue:
         specifier: ^4.5.5
