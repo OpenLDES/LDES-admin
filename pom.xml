@@ -6,12 +6,12 @@
   <parent>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
-    <version>4.1.2</version>
+    <version>4.2.1</version>
     <relativePath/> <!-- lookup parent from repository -->
   </parent>
   <groupId>org.openldes</groupId>
   <artifactId>ldes-admin</artifactId>
-  <version>0.3.0</version>
+  <version>0.4.0-SNAPSHOT</version>
   <packaging>pom</packaging>
   <name>LDES-admin</name>
   <description>
@@ -55,7 +55,7 @@
 
   <properties>
     <java.version>25</java.version>
-    <jena.version>6.3.0</jena.version>
+    <jena.version>6.4.0</jena.version>
     <!--
       The LDI components the sandbox runs (adapter.out.sandbox): the same code as the LDIO image
       of local instances. LDI is built on Jena 5; Jena is aligned to the version of LDES-admin.
@@ -70,7 +70,7 @@
     <argLine/>
     <jacoco.version>0.8.16</jacoco.version>
     <maven-release-plugin.version>3.3.1</maven-release-plugin.version>
-    <spotless-maven-plugin.version>3.10.4</spotless-maven-plugin.version>
+    <spotless-maven-plugin.version>3.12.0</spotless-maven-plugin.version>
     <google-java-format.version>1.36.1</google-java-format.version>
     <!-- SonarCloud analysis in the GitHub workflows, with the coverage of the coverage profile -->
     <sonar.host.url>https://sonarcloud.io</sonar.host.url>

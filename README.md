@@ -286,6 +286,11 @@ You can also create the Docker image locally:
 docker build -f .github/Dockerfile -t openldes/ldes-admin:local bootstrap/target
 ```
 
+You can also run it with Docker compose:
+```shell
+docker compose --env-file .run-local/local.env -f .run-local/compose.yaml up
+```
+
 ## Continuous integration and releases
 
 The GitHub workflows in `.github/workflows` follow the release flow of the

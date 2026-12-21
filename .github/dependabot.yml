@@ -13,6 +13,8 @@ updates:
     ignore:
     - dependency-name: "primevue"
       update-types: ["version-update:semver-major"]
+    - dependency-name: "primeicons"
+      update-types: ["version-update:semver-major"]
   - package-ecosystem: "github-actions"
     directory: "/"
     target-branch: "develop"
